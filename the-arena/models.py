@@ -16,6 +16,7 @@ class User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
     password_hash = db.Column(db.String(256), nullable=False)
+    api_token = db.Column(db.String(64), unique=True, nullable=True)
     latitude = db.Column(db.Float, default=40.7128)
     longitude = db.Column(db.Float, default=-74.0060)
     checked_in_hub_id = db.Column(db.Integer, db.ForeignKey("hub.id"), nullable=True)
