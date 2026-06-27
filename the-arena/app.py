@@ -26,7 +26,10 @@ from flask_login import (
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
+from flask_cors import CORS
+
 from models import db, User, Hub, Squad, Project, Event, Vote, squad_members
+from api import api as api_blueprint
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
@@ -40,6 +43,8 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
 
 db.init_app(app)
+CORS(app, resources={r"/api/*": {"origins": "*"}})
+app.register_blueprint(api_blueprint)
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
 login_manager.login_message_category = "info"
