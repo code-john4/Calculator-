@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Theme Control - The Arena{% endblock %}
+{% block content %}
+<div class="admin-container">
+    <div class="admin-card">
+        {% if theme == 'terminal' %}
+        <h2>&gt; THEME_CONTROL</h2>
+        <p class="admin-hint">// Select the active event to switch the global theme.</p>
+        {% else %}
+        <h2>Theme Control Panel</h2>
+        <p class="admin-hint">Select an event to activate its theme across the entire app.</p>
+        {% endif %}
+
+        <div class="theme-list">
+            {% for event in events %}
+            <div class="theme-option {% if event.is_active %}theme-active{% endif %}">
+                <div class="theme-info">
+                    <h3>{{ event.title }}</h3>
+                    <p>{{ event.description }}</p>
+                    <span class="theme-tag theme-tag-{{ event.theme }}">
+                        {% if theme == 'terminal' %}[{{ event.theme|upper }}]{% else %}{{ event.theme|capitalize }} Mode{% endif %}
+                    </span>
+                    {% if event.is_active %}
+                    <span class="active-label">
+                        {% if theme == 'terminal' %}[ACTIVE]{% else %}&#10003; Active{% endif %}
+                    </span>
+                    {% endif %}
+                </div>
+                <form method="POST" action="{{ url_for('admin_theme') }}">
+                    <input type="hidden" name="event_id" value="{{ event.id }}">
+                    <button type="submit" class="btn {% if event.is_active %}btn-outline{% else %}btn-primary{% endif %}">
+                        {% if event.is_active %}
+                        {% if theme == 'terminal' %}[CURRENT]{% else %}Current{% endif %}
+                        {% else %}
+                        {% if theme == 'terminal' %}$ activate{% else %}Activate{% endif %}
+                        {% endif %}
+                    </button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

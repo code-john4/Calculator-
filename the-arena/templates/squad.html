@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}{{ squad.name }} - The Arena{% endblock %}
+{% block content %}
+<div class="squad-dashboard">
+    <div class="squad-header">
+        {% if theme == 'terminal' %}
+        <h1>&gt; SQUAD: {{ squad.name }}</h1>
+        <p>// Hub: {{ squad.hub.name }} | Event: {{ squad.event.title }}</p>
+        {% else %}
+        <h1>&#9889; {{ squad.name }}</h1>
+        <p>Hub: <strong>{{ squad.hub.name }}</strong> &bull; Event: <strong>{{ squad.event.title }}</strong></p>
+        {% endif %}
+    </div>
+
+    <div class="squad-grid">
+        <div class="squad-info-card">
+            <h3>{% if theme == 'terminal' %}&gt; PROJECT_GOAL{% else %}Active Project Goal{% endif %}</h3>
+            <p class="project-goal">{{ squad.event.project_goal }}</p>
+            <div class="countdown-container">
+                <h4>{% if theme == 'terminal' %}&gt; TIME_REMAINING{% else %}Time Remaining{% endif %}</h4>
+                <div class="countdown" id="countdown"
+                     data-end="{{ squad.event.ends_at.strftime('%Y-%m-%dT%H:%M:%S') }}Z">
+                    <div class="countdown-unit">
+                        <span class="countdown-val" id="cd-hours">--</span>
+                        <span class="countdown-label">{% if theme == 'terminal' %}hrs{% else %}Hours{% endif %}</span>
+                    </div>
+                    <div class="countdown-unit">
+                        <span class="countdown-val" id="cd-minutes">--</span>
+                        <span class="countdown-label">{% if theme == 'terminal' %}min{% else %}Minutes{% endif %}</span>
+                    </div>
+                    <div class="countdown-unit">
+                        <span class="countdown-val" id="cd-seconds">--</span>
+                        <span class="countdown-label">{% if theme == 'terminal' %}sec{% else %}Seconds{% endif %}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="squad-info-card">
+            <h3>{% if theme == 'terminal' %}&gt; MEMBERS ({{ squad.members|length }}){% else %}Squad Members ({{ squad.members|length }}){% endif %}</h3>
+            <ul class="member-list">
+                {% for member in squad.members %}
+                <li>
+                    {% if theme == 'terminal' %}
+                    <span class="member-icon">$</span> {{ member.username }}
+                    {% else %}
+                    <span class="member-icon">&#128100;</span> {{ member.username }}
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    {% if squad.project %}
+    <div class="project-summary">
+        <h3>{% if theme == 'terminal' %}&gt; SUBMITTED_PROJECT{% else %}Submitted Project{% endif %}</h3>
+        <div class="project-card-detail">
+            <h4>{{ squad.project.name }}</h4>
+            <p>{{ squad.project.description }}</p>
+            {% if squad.project.link %}
+            <a href="{{ squad.project.link }}" target="_blank" class="btn btn-sm">View Link</a>
+            {% endif %}
+            {% if squad.project.asset_filename %}
+            <a href="{{ url_for('uploaded_file', filename=squad.project.asset_filename) }}" target="_blank" class="btn btn-sm">View Asset</a>
+            {% endif %}
+            <p class="vote-count">Votes: {{ squad.project.votes }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="squad-actions">
+        <a href="{{ url_for('submit_project', squad_id=squad.id) }}" class="btn btn-primary btn-lg">
+            {% if theme == 'terminal' %}$ submit --project{% else %}{% if squad.project %}Update Project{% else %}Submit Project{% endif %}{% endif %}
+        </a>
+        <a href="{{ url_for('leaderboard') }}" class="btn btn-outline btn-lg">
+            {% if theme == 'terminal' %}$ leaderboard{% else %}View Leaderboard{% endif %}
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function() {
+    var el = document.getElementById('countdown');
+    if (!el) return;
+    var end = new Date(el.getAttribute('data-end')).getTime();
+    function tick() {
+        var now = Date.now();
+        var diff = Math.max(0, end - now);
+        var h = Math.floor(diff / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+        document.getElementById('cd-minutes').textContent = String(m).padStart(2, '0');
+        document.getElementById('cd-seconds').textContent = String(s).padStart(2, '0');
+        if (diff > 0) setTimeout(tick, 1000);
+    }
+    tick();
+})();
+</script>
+{% endblock %}

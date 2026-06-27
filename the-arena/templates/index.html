@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}The Arena - Join the Battle{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        {% if theme == 'terminal' %}
+        <pre class="hero-ascii">
+  _____ _            _
+ |_   _| |__   ___  / \   _ __ ___ _ __   __ _
+   | | | '_ \ / _ \/ _ \ | '__/ _ \ '_ \ / _` |
+   | | | | | |  __/ ___ \| | |  __/ | | | (_| |
+   |_| |_| |_|\___/_/   \_\_|  \___|_| |_|\__,_|
+        </pre>
+        <p class="hero-tagline">&gt; Initializing local dev squads...</p>
+        <p class="hero-sub">&gt; Form your crew. Hack the challenge. Ship or be shipped.</p>
+        {% else %}
+        <h1 class="hero-title">ENTER <span class="highlight">THE ARENA</span></h1>
+        <p class="hero-tagline">Where local devs squad up and compete in real-time.</p>
+        <p class="hero-sub">Find a Hub. Form a Squad. Build. Win.</p>
+        {% endif %}
+        <div class="hero-actions">
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">Join Now</a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline btn-lg">Sign In</a>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <div class="feature-icon">{% if theme == 'terminal' %}[1]{% else %}&#128205;{% endif %}</div>
+        <h3>Local Hubs</h3>
+        <p>Find nearby hubs &mdash; cafes, parks, makerspaces &mdash; and check in to start competing.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">{% if theme == 'terminal' %}[2]{% else %}&#9889;{% endif %}</div>
+        <h3>Auto Squads</h3>
+        <p>When 3+ devs gather at a hub, a Squad is born. Collaborate and conquer.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">{% if theme == 'terminal' %}[3]{% else %}&#127942;{% endif %}</div>
+        <h3>Leaderboard</h3>
+        <p>Submit your project. Earn votes. Climb the ranks and claim the trophy.</p>
+    </div>
+</section>
+{% endblock %}
