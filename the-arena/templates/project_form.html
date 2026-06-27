@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Submit Project - The Arena{% endblock %}
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        {% if theme == 'terminal' %}
+        <h2>&gt; PROJECT_SUBMIT</h2>
+        <p class="form-hint">// Squad: {{ squad.name }}</p>
+        {% else %}
+        <h2>Submit Your Project</h2>
+        <p class="form-hint">Squad: <strong>{{ squad.name }}</strong></p>
+        {% endif %}
+        <form method="POST" enctype="multipart/form-data" action="{{ url_for('submit_project', squad_id=squad.id) }}">
+            <div class="form-group">
+                <label for="name">{% if theme == 'terminal' %}project_name:{% else %}Project Name{% endif %}</label>
+                <input type="text" id="name" name="name" required
+                       value="{{ squad.project.name if squad.project else '' }}"
+                       placeholder="{% if theme == 'terminal' %}my-cli-tool{% else %}Enter project name{% endif %}">
+            </div>
+            <div class="form-group">
+                <label for="description">{% if theme == 'terminal' %}desc:{% else %}Description{% endif %}</label>
+                <textarea id="description" name="description" rows="4"
+                          placeholder="{% if theme == 'terminal' %}// Describe what you built{% else %}Describe your project{% endif %}">{{ squad.project.description if squad.project else '' }}</textarea>
+            </div>
+            <div class="form-group">
+                <label for="link">{% if theme == 'terminal' %}url:{% else %}Project Link{% endif %}</label>
+                <input type="url" id="link" name="link"
+                       value="{{ squad.project.link if squad.project else '' }}"
+                       placeholder="https://github.com/your/project">
+            </div>
+            <div class="form-group">
+                <label for="asset">{% if theme == 'terminal' %}asset:{% else %}Upload Asset/Image{% endif %}</label>
+                <input type="file" id="asset" name="asset" accept="image/*,.pdf,.zip">
+                {% if squad.project and squad.project.asset_filename %}
+                <small>Current: {{ squad.project.asset_filename }}</small>
+                {% endif %}
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+                {% if theme == 'terminal' %}$ push --submit{% else %}Submit Project{% endif %}
+            </button>
+        </form>
+        <a href="{{ url_for('squad_view', squad_id=squad.id) }}" class="back-link">
+            {% if theme == 'terminal' %}$ cd ..{% else %}&larr; Back to Squad{% endif %}
+        </a>
+    </div>
+</div>
+{% endblock %}

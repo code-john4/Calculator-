@@ -1,0 +1,448 @@
+/* ================================================================
+   THE ARENA – Terminal Mode Theme
+   Sleek, dark-green developer terminal aesthetic
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap');
+
+:root {
+    --tm-bg: #0a0e0a;
+    --tm-surface: #0f150f;
+    --tm-surface-hover: #141e14;
+    --tm-border: #1a2e1a;
+    --tm-text: #c8e6c8;
+    --tm-text-muted: #5a8a5a;
+    --tm-accent: #00ff41;
+    --tm-accent-dim: #00cc33;
+    --tm-accent-glow: rgba(0, 255, 65, 0.2);
+    --tm-success: #00ff41;
+    --tm-danger: #ff3333;
+    --tm-info: #33ccff;
+    --tm-gold: #ffcc00;
+    --tm-silver: #aaaaaa;
+    --tm-bronze: #cc8833;
+}
+
+body {
+    font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+    background: var(--tm-bg);
+    color: var(--tm-text);
+    font-size: 14px;
+}
+
+a { color: var(--tm-accent); }
+a:hover { color: var(--tm-accent-dim); text-shadow: 0 0 8px var(--tm-accent-glow); }
+
+/* ── Scanline overlay ────────────────────────────────────────────── */
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 255, 65, 0.015) 2px,
+        rgba(0, 255, 65, 0.015) 4px
+    );
+}
+
+/* ── Navbar ──────────────────────────────────────────────────────── */
+
+.navbar {
+    background: var(--tm-surface);
+    border-bottom: 1px solid var(--tm-accent);
+    box-shadow: 0 1px 0 var(--tm-accent-glow);
+}
+
+.nav-brand a {
+    color: var(--tm-accent);
+    text-shadow: 0 0 10px var(--tm-accent-glow);
+}
+
+.logo-icon {
+    color: var(--tm-accent);
+    animation: blink-anim 1s step-end infinite;
+}
+
+.logo-text {
+    letter-spacing: 2px;
+}
+
+.nav-links a {
+    color: var(--tm-text-muted);
+}
+
+.nav-links a:hover {
+    color: var(--tm-accent);
+    text-shadow: 0 0 6px var(--tm-accent-glow);
+}
+
+.event-badge {
+    background: transparent;
+    color: var(--tm-accent);
+    border: 1px solid var(--tm-accent);
+    font-family: inherit;
+}
+
+.user-tag {
+    color: var(--tm-accent);
+    text-shadow: 0 0 6px var(--tm-accent-glow);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────── */
+
+.btn {
+    background: var(--tm-surface);
+    color: var(--tm-text);
+    border: 1px solid var(--tm-border);
+    border-radius: 2px;
+    font-family: inherit;
+    letter-spacing: 0.5px;
+}
+
+.btn:hover {
+    background: var(--tm-surface-hover);
+    border-color: var(--tm-accent);
+    color: var(--tm-accent);
+}
+
+.btn-primary {
+    background: transparent;
+    border: 1px solid var(--tm-accent);
+    color: var(--tm-accent);
+    text-shadow: 0 0 6px var(--tm-accent-glow);
+}
+
+.btn-primary:hover {
+    background: rgba(0, 255, 65, 0.1);
+    box-shadow: 0 0 12px var(--tm-accent-glow), inset 0 0 12px var(--tm-accent-glow);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--tm-text-muted);
+    color: var(--tm-text-muted);
+}
+
+.btn-outline:hover {
+    border-color: var(--tm-accent);
+    color: var(--tm-accent);
+}
+
+.btn-danger {
+    background: transparent;
+    border: 1px solid var(--tm-danger);
+    color: var(--tm-danger);
+}
+
+.btn-danger:hover {
+    background: rgba(255, 51, 51, 0.1);
+}
+
+.btn-vote {
+    border-color: var(--tm-accent);
+    color: var(--tm-accent);
+}
+
+.btn-vote:hover {
+    background: rgba(0, 255, 65, 0.1);
+    box-shadow: 0 0 8px var(--tm-accent-glow);
+}
+
+/* ── Flash ───────────────────────────────────────────────────────── */
+
+.flash {
+    background: var(--tm-surface);
+    border-left: 3px solid var(--tm-accent);
+    color: var(--tm-text);
+    font-family: inherit;
+}
+
+.flash::before { content: '> '; color: var(--tm-accent); }
+.flash-success { border-left-color: var(--tm-success); }
+.flash-error   { border-left-color: var(--tm-danger); }
+.flash-info    { border-left-color: var(--tm-info); }
+
+/* ── Hero ────────────────────────────────────────────────────────── */
+
+.hero {
+    background: radial-gradient(ellipse at center top, rgba(0,255,65,0.06) 0%, transparent 60%);
+}
+
+.hero-ascii {
+    color: var(--tm-accent);
+    text-shadow: 0 0 15px var(--tm-accent-glow);
+    font-family: inherit;
+}
+
+.hero-tagline {
+    color: var(--tm-accent);
+    text-shadow: 0 0 8px var(--tm-accent-glow);
+}
+
+.hero-sub {
+    color: var(--tm-text-muted);
+}
+
+/* ── Feature Cards ───────────────────────────────────────────────── */
+
+.feature-card {
+    background: var(--tm-surface);
+    border: 1px solid var(--tm-border);
+}
+
+.feature-card:hover {
+    border-color: var(--tm-accent);
+    box-shadow: 0 0 16px var(--tm-accent-glow);
+}
+
+.feature-icon {
+    color: var(--tm-accent);
+    font-family: inherit;
+    text-shadow: 0 0 8px var(--tm-accent-glow);
+}
+
+.feature-card h3 { color: var(--tm-text); }
+
+/* ── Auth & Form Cards ───────────────────────────────────────────── */
+
+.auth-card,
+.form-card,
+.admin-card {
+    background: var(--tm-surface);
+    border: 1px solid var(--tm-border);
+    border-radius: 2px;
+}
+
+.auth-card h2,
+.form-card h2,
+.admin-card h2 {
+    color: var(--tm-accent);
+    text-shadow: 0 0 8px var(--tm-accent-glow);
+}
+
+.form-group label {
+    color: var(--tm-text-muted);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    background: var(--tm-bg);
+    color: var(--tm-accent);
+    border: 1px solid var(--tm-border);
+    border-radius: 2px;
+    font-family: inherit;
+    caret-color: var(--tm-accent);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--tm-text-muted);
+    opacity: 0.6;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--tm-accent);
+    box-shadow: 0 0 0 2px var(--tm-accent-glow);
+    outline: none;
+}
+
+/* ── Dashboard ───────────────────────────────────────────────────── */
+
+.dashboard-header h1 {
+    color: var(--tm-accent);
+    text-shadow: 0 0 10px var(--tm-accent-glow);
+}
+
+.checked-in-banner {
+    background: var(--tm-surface);
+    border: 1px solid var(--tm-accent);
+    box-shadow: 0 0 8px var(--tm-accent-glow);
+}
+
+.location-bar {
+    background: var(--tm-surface);
+    border: 1px solid var(--tm-border);
+}
+
+.location-form label { color: var(--tm-text-muted); }
+
+.location-form input {
+    background: var(--tm-bg);
+    color: var(--tm-accent);
+    border: 1px solid var(--tm-border);
+    font-family: inherit;
+}
+
+.section-title {
+    color: var(--tm-accent);
+    text-shadow: 0 0 6px var(--tm-accent-glow);
+}
+
+/* ── Hub Cards ───────────────────────────────────────────────────── */
+
+.hub-card {
+    background: var(--tm-surface);
+    border: 1px solid var(--tm-border);
+    border-radius: 2px;
+}
+
+.hub-card:hover {
+    border-color: var(--tm-accent);
+    box-shadow: 0 0 12px var(--tm-accent-glow);
+}
+
+.hub-active {
+    border-color: var(--tm-accent);
+    box-shadow: 0 0 10px var(--tm-accent-glow);
+}
+
+.hub-header h3 {
+    color: var(--tm-text);
+}
+
+.hub-distance {
+    color: var(--tm-accent);
+    font-family: inherit;
+}
+
+.hub-checked-label {
+    background: rgba(0, 255, 65, 0.08);
+    color: var(--tm-accent);
+    border: 1px solid var(--tm-accent);
+    border-radius: 2px;
+}
+
+/* ── Squad ───────────────────────────────────────────────────────── */
+
+.squad-header h1 {
+    color: var(--tm-accent);
+    text-shadow: 0 0 10px var(--tm-accent-glow);
+}
+
+.squad-info-card,
+.project-card-detail {
+    background: var(--tm-surface);
+    border: 1px solid var(--tm-border);
+    border-radius: 2px;
+}
+
+.project-goal {
+    color: var(--tm-accent);
+}
+
+.countdown-val {
+    color: var(--tm-accent);
+    text-shadow: 0 0 12px var(--tm-accent-glow);
+    font-family: inherit;
+}
+
+.countdown-label {
+    color: var(--tm-text-muted);
+}
+
+.member-icon {
+    color: var(--tm-accent);
+}
+
+.member-list li {
+    border-bottom: 1px dashed var(--tm-border);
+}
+
+.member-list li:last-child {
+    border-bottom: none;
+}
+
+/* ── Leaderboard ─────────────────────────────────────────────────── */
+
+.leaderboard-header h1 {
+    color: var(--tm-accent);
+    text-shadow: 0 0 10px var(--tm-accent-glow);
+}
+
+.leaderboard-row {
+    background: var(--tm-surface);
+    border: 1px solid var(--tm-border);
+    border-radius: 2px;
+}
+
+.leaderboard-row:hover {
+    border-color: var(--tm-accent);
+    box-shadow: 0 0 8px var(--tm-accent-glow);
+}
+
+.rank-gold   { border-color: var(--tm-gold); box-shadow: 0 0 8px rgba(255,204,0,0.15); }
+.rank-silver { border-color: var(--tm-silver); }
+.rank-bronze { border-color: var(--tm-bronze); }
+
+.badge {
+    font-family: inherit;
+}
+
+.badge-gold   { color: var(--tm-gold); text-shadow: 0 0 8px rgba(255,204,0,0.3); }
+.badge-silver { color: var(--tm-silver); }
+.badge-bronze { color: var(--tm-bronze); }
+
+.vote-col .vote-count {
+    color: var(--tm-accent);
+    text-shadow: 0 0 6px var(--tm-accent-glow);
+    font-family: inherit;
+}
+
+/* ── Admin Theme ─────────────────────────────────────────────────── */
+
+.theme-option {
+    background: var(--tm-surface);
+    border: 1px solid var(--tm-border);
+    border-radius: 2px;
+}
+
+.theme-active {
+    border-color: var(--tm-accent);
+    box-shadow: 0 0 8px var(--tm-accent-glow);
+}
+
+.theme-tag-sports {
+    background: rgba(255,69,0,0.15);
+    color: #ff6a33;
+    border: 1px solid #ff4500;
+}
+
+.theme-tag-terminal {
+    background: rgba(0,255,65,0.1);
+    color: var(--tm-accent);
+    border: 1px solid var(--tm-accent);
+}
+
+.active-label {
+    color: var(--tm-accent);
+    text-shadow: 0 0 6px var(--tm-accent-glow);
+}
+
+/* ── Footer ──────────────────────────────────────────────────────── */
+
+.footer {
+    background: var(--tm-surface);
+    border-top: 1px solid var(--tm-border);
+    color: var(--tm-text-muted);
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--tm-bg); }
+::-webkit-scrollbar-thumb { background: var(--tm-border); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--tm-accent); }
+
+/* ── Selection ───────────────────────────────────────────────────── */
+
+::selection {
+    background: var(--tm-accent);
+    color: var(--tm-bg);
+}

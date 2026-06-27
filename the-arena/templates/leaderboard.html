@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard - The Arena{% endblock %}
+{% block content %}
+<div class="leaderboard">
+    <div class="leaderboard-header">
+        {% if theme == 'terminal' %}
+        <h1>&gt; LEADERBOARD</h1>
+        <p>// All submitted projects, ranked by community votes.</p>
+        {% else %}
+        <h1>&#127942; Leaderboard</h1>
+        <p>All submitted projects ranked by community votes.</p>
+        {% endif %}
+    </div>
+
+    {% if not projects %}
+    <div class="empty-state">
+        <p>{% if theme == 'terminal' %}&gt; No projects submitted yet.{% else %}No projects have been submitted yet. Be the first!{% endif %}</p>
+    </div>
+    {% endif %}
+
+    <div class="leaderboard-list">
+        {% for project in projects %}
+        <div class="leaderboard-row {% if project.id in badges %}rank-{{ badges[project.id][0] }}{% endif %}">
+            <div class="rank-col">
+                {% if project.id in badges %}
+                <span class="badge badge-{{ badges[project.id][0] }}">
+                    {% if badges[project.id][0] == 'gold' %}
+                    {% if theme == 'terminal' %}[1ST]{% else %}&#127942;{% endif %}
+                    {% elif badges[project.id][0] == 'silver' %}
+                    {% if theme == 'terminal' %}[2ND]{% else %}&#129352;{% endif %}
+                    {% else %}
+                    {% if theme == 'terminal' %}[3RD]{% else %}&#129353;{% endif %}
+                    {% endif %}
+                </span>
+                {% else %}
+                <span class="rank-num">#{{ loop.index }}</span>
+                {% endif %}
+            </div>
+            <div class="project-col">
+                <h3>{{ project.name }}</h3>
+                <p>{{ project.description[:120] }}{% if project.description|length > 120 %}...{% endif %}</p>
+                <div class="project-meta">
+                    <span>Squad: {{ project.squad.name }}</span>
+                    {% if project.link %}
+                    <a href="{{ project.link }}" target="_blank">View Project</a>
+                    {% endif %}
+                    {% if project.asset_filename %}
+                    <a href="{{ url_for('uploaded_file', filename=project.asset_filename) }}" target="_blank">Asset</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="vote-col">
+                <span class="vote-count">{{ project.votes }}</span>
+                <span class="vote-label">{% if theme == 'terminal' %}pts{% else %}votes{% endif %}</span>
+                {% if current_user.is_authenticated %}
+                <form method="POST" action="{{ url_for('vote', project_id=project.id) }}">
+                    <button type="submit" class="btn btn-sm btn-vote">
+                        {% if theme == 'terminal' %}+1{% else %}&#9650; Vote{% endif %}
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

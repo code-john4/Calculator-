@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - The Arena{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        {% if theme == 'terminal' %}
+        <h1>&gt; DASHBOARD <span class="blink">_</span></h1>
+        <p>// Welcome, {{ current_user.username }}. Your coordinates: ({{ "%.4f"|format(current_user.latitude) }}, {{ "%.4f"|format(current_user.longitude) }})</p>
+        {% else %}
+        <h1>Your Arena Dashboard</h1>
+        <p>Welcome, <strong>{{ current_user.username }}</strong> &mdash; find a hub, squad up, and compete!</p>
+        {% endif %}
+    </div>
+
+    {% if current_user.checked_in_hub_id %}
+    <div class="checked-in-banner">
+        <div class="banner-content">
+            {% if theme == 'terminal' %}
+            <span>&gt; STATUS: CHECKED_IN @ {{ current_user.checked_in_hub.name }}</span>
+            {% else %}
+            <span>&#128205; You are checked in at <strong>{{ current_user.checked_in_hub.name }}</strong></span>
+            {% endif %}
+            {% if user_squad %}
+            <a href="{{ url_for('squad_view', squad_id=user_squad.id) }}" class="btn btn-sm btn-primary">
+                {% if theme == 'terminal' %}$ open squad{% else %}Go to Squad{% endif %}
+            </a>
+            {% endif %}
+            <form method="POST" action="{{ url_for('checkout') }}" style="display:inline;">
+                <button type="submit" class="btn btn-sm btn-danger">
+                    {% if theme == 'terminal' %}$ checkout{% else %}Check Out{% endif %}
+                </button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="location-bar">
+        <form method="POST" action="{{ url_for('set_location') }}" class="location-form">
+            <label>{% if theme == 'terminal' %}lat:{% else %}Latitude:{% endif %}</label>
+            <input type="number" name="latitude" step="0.0001" value="{{ current_user.latitude }}" required>
+            <label>{% if theme == 'terminal' %}lon:{% else %}Longitude:{% endif %}</label>
+            <input type="number" name="longitude" step="0.0001" value="{{ current_user.longitude }}" required>
+            <button type="submit" class="btn btn-sm">
+                {% if theme == 'terminal' %}$ set-loc{% else %}Update{% endif %}
+            </button>
+        </form>
+    </div>
+
+    <h2 class="section-title">
+        {% if theme == 'terminal' %}&gt; ACTIVE_HUBS (sorted by proximity){% else %}Nearby Hubs{% endif %}
+    </h2>
+
+    <div class="hub-grid">
+        {% for hub, distance, count in hubs %}
+        <div class="hub-card {% if current_user.checked_in_hub_id == hub.id %}hub-active{% endif %}">
+            <div class="hub-header">
+                <h3>{{ hub.name }}</h3>
+                <span class="hub-distance">{{ distance }} km</span>
+            </div>
+            <p class="hub-desc">{{ hub.description }}</p>
+            <div class="hub-meta">
+                <span class="hub-address">{{ hub.address }}</span>
+                <span class="hub-users">
+                    {% if theme == 'terminal' %}{{ count }}/{{ hub.capacity }} connected{% else %}{{ count }}/{{ hub.capacity }} checked in{% endif %}
+                </span>
+            </div>
+            {% if current_user.checked_in_hub_id != hub.id %}
+            <form method="POST" action="{{ url_for('checkin', hub_id=hub.id) }}">
+                <button type="submit" class="btn btn-primary btn-block">
+                    {% if theme == 'terminal' %}$ checkin --hub {{ hub.id }}{% else %}Check In{% endif %}
+                </button>
+            </form>
+            {% else %}
+            <div class="hub-checked-label">
+                {% if theme == 'terminal' %}[CONNECTED]{% else %}&#10003; You are here{% endif %}
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

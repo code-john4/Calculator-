@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Register - The Arena{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        {% if theme == 'terminal' %}
+        <h2>&gt; NEW_USER</h2>
+        <p class="auth-hint">// Create your handle</p>
+        {% else %}
+        <h2>Join The Arena</h2>
+        <p class="auth-hint">Create your account and start competing</p>
+        {% endif %}
+        <form method="POST" action="{{ url_for('register') }}">
+            <div class="form-group">
+                <label for="username">{% if theme == 'terminal' %}handle:{% else %}Username{% endif %}</label>
+                <input type="text" id="username" name="username" required autofocus
+                       placeholder="{% if theme == 'terminal' %}hacker_42{% else %}Choose a username{% endif %}">
+            </div>
+            <div class="form-group">
+                <label for="password">{% if theme == 'terminal' %}passkey:{% else %}Password{% endif %}</label>
+                <input type="password" id="password" name="password" required minlength="4"
+                       placeholder="{% if theme == 'terminal' %}min 4 chars{% else %}Create a password{% endif %}">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+                {% if theme == 'terminal' %}$ create --user{% else %}Create Account{% endif %}
+            </button>
+        </form>
+        <p class="auth-footer">
+            Already have an account? <a href="{{ url_for('login') }}">Login</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
